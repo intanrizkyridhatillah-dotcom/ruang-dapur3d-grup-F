@@ -1,5 +1,6 @@
 import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
 import { buildKitchenScene } from './scene-objects.js';
+import { initCameraAndTransform } from './camera-transform.js';
 
 const canvas = document.getElementById('scene-canvas');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -29,6 +30,8 @@ scene.add(ambient, dirLight);
 const { interactiveObjects } = buildKitchenScene(scene);
 window.__kitchenObjects = interactiveObjects;
 
+const cam = initCameraAndTransform(camera, renderer, scene, interactiveObjects);
+
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
@@ -37,6 +40,7 @@ window.addEventListener('resize', () => {
 
 function animate() {
   requestAnimationFrame(animate);
+  cam.update();
   renderer.render(scene, camera);
 }
 animate();
